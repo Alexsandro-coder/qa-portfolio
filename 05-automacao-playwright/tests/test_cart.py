@@ -26,6 +26,6 @@ def test_remove_item_from_cart(login_page_success: Page):
     inventory_page.go_to_cart()
     expect(login_page_success).to_have_url("https://www.saucedemo.com/cart.html")
 
-    cart_page.remove_backpack()
+    inventory_page.remove_backpack_to_cart()
     expect(cart_page.item_name).to_have_count(0)
     expect(inventory_page.cart_badge).not_to_be_visible()
