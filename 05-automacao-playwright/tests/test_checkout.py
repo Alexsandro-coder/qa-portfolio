@@ -58,3 +58,18 @@ def test_checkout_required_fields_validation(
     checkout_page.fill_customer_info(first_name, last_name, postal_code)
     expect(checkout_page.error_alert).to_be_visible()
     expect(checkout_page.error_alert).to_have_text(expected_error)
+
+def test_cancel_checkout_returns_to_cart(login_page_success: Page):
+    """Cancelar preenchimento no checkout e validar retorno para o carrinho."""
+    inventory_page = InventoryPage(login_page_success)
+    cart_page = CartPage(login_page_success)
+    checkout_page = CheckoutPage(login_page_success)
+
+    inventory_page.add_backpack_to_cart()
+    inventory_page.go_to_cart()
+    cart_page.proceed_to_checkout()
+    expect(login_page_success).to_have_url("https://www.saucedemo.com/checkout-step-one.html")
+
+    checkout_page.cancel_checkout()
+    expect(login_page_success).to_have_url("https://www.saucedemo.com/cart.html")
+    expect(cart_page.item_name).to_have_text("Sauce Labs Backpack")
